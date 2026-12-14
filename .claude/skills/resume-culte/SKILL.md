@@ -8,7 +8,7 @@ description: Produire le résumé d'un culte de l'église MPVAE Chapelle de Gen�
 Langue : français. Le texte de l'utilisateur est repris fidèlement, sans rien ajouter ni reformuler.
 
 ## Modèle validé
-`assets/modele-culte.html` est le résumé du culte d'Action de Grâce du 29/11/2026, approuvé par l'utilisateur (« J'aime bcp »). Il garde ce style : en-tête bleu nuit et or avec le logo, points numérotés, phrases clés en encadré doré, déclaration finale en bloc sombre, encadré « Suivez la page de notre église » (Facebook), thème clair/sombre automatique.
+`assets/modele-culte.html` est le résumé du culte du 13/12/2026 « Dieu est sérieux » (même style que celui du 29/11/2026), approuvé par l'utilisateur (« J'aime bcp »). Il garde ce style : en-tête bleu nuit et or avec le logo, points numérotés, phrases clés en encadré doré, déclaration finale en bloc sombre, encadré « Suivez la page de notre église » (Facebook), thème clair/sombre automatique.
 
 Éléments fixes à conserver : logo (déjà intégré en base64 dans l'en-tête, fichier seul : `assets/logo-mpvae.png`, fond transparent), polices Cormorant Garamond + Inter, lien Facebook `https://www.facebook.com/share/19i7iUkua2/`, pied de page.
 
@@ -17,6 +17,7 @@ Langue : français. Le texte de l'utilisateur est repris fidèlement, sans rien 
 - les sections `<section class="point">` (une par point du message, numérotées dans l'ordre réel), avec les classes `key` (phrase clé), `say` (citation), `ask` (question posée), `ul.give` (liste d'étiquettes) selon le contenu
 - le bloc `.conclusion` (déclaration finale) ; si le message n'en a pas, le retirer
 - le pied de page (date)
+- la photo de l'orateur : le modèle contient `.portrait` (photo dans une arche dorée, logo en médaillon qui la chevauche). Retouche utilisée (PIL) : recadrage buste 4:5, duotone marine/or crème mélangé à 22 % de la couleur d'origine, vignettage, fondu marine en bas, JPEG ~40 Ko intégré en base64. `assets/photo-orateur-retouchee.jpg` = exemple. Sans nouvelle photo, retirer le `div.arch` ou garder celle-ci seulement si c'est le même orateur. Ne pas nommer la personne d'après son visage : l'orateur vient du texte envoyé.
 Ne pas inventer de points : si le texte est court, il y a moins de sections.
 
 ## Livrables (les trois, dans l'ordre)
