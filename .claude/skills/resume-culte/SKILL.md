@@ -17,7 +17,7 @@ Langue : français. Le texte de l'utilisateur est repris fidèlement, sans rien 
 - les sections `<section class="point">` (une par point du message, numérotées dans l'ordre réel), avec les classes `key` (phrase clé), `say` (citation), `ask` (question posée), `ul.give` (liste d'étiquettes) selon le contenu
 - le bloc `.conclusion` (déclaration finale) ; si le message n'en a pas, le retirer
 - le pied de page (date)
-- la photo de l'orateur : le modèle contient `.portrait` (photo dans une arche dorée, logo en médaillon qui la chevauche). Retouche utilisée (PIL) : recadrage buste 4:5, duotone marine/or crème mélangé à 22 % de la couleur d'origine, vignettage, fondu marine en bas, JPEG ~40 Ko intégré en base64. `assets/photo-orateur-retouchee.jpg` = exemple. Sans nouvelle photo, retirer le `div.arch` ou garder celle-ci seulement si c'est le même orateur. Ne pas nommer la personne d'après son visage : l'orateur vient du texte envoyé.
+- la photo de l'orateur : le modèle l'affiche en filigrane plein page (`.wm`, fixe donc répété sur chaque page du PDF, `mix-blend-mode:multiply` en clair, `screen` en sombre, opacité ~0,2, fondu radial). Retouche (PIL) : recadrage 4:5 du buste, duotone marine/or crème + 15 % de couleur d'origine, JPEG ~60 Ko en base64. `assets/photo-orateur-filigrane.jpg` = exemple. Changer la photo seulement si l'utilisateur en fournit une ; sinon retirer le bloc `.wm`. Ne pas nommer la personne d'après son visage : l'orateur vient du texte envoyé.
 Ne pas inventer de points : si le texte est court, il y a moins de sections.
 
 ## Livrables (les trois, dans l'ordre)
